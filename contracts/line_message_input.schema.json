@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://its-my-line.local/schemas/line-message-input-1.0.json",
+  "title": "LineMessageInput",
+  "description": "裝置在訊息經 LINE 官方管線送達之後，複製給雲端過濾的輸入。不含檔案位元組。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["message_id", "received_at", "sender_id", "chat_id", "chat_type", "text"],
+  "properties": {
+    "message_id": { "type": "string", "minLength": 1 },
+    "received_at": { "type": "string", "format": "date-time" },
+    "sender_id": { "type": "string", "minLength": 1 },
+    "sender_name": { "type": ["string", "null"] },
+    "chat_id": { "type": "string", "minLength": 1 },
+    "chat_type": { "enum": ["user", "group", "room"] },
+    "text": { "type": "string" },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "filename"],
+        "properties": {
+          "kind": { "enum": ["file", "image", "video", "audio"] },
+          "filename": { "type": "string", "minLength": 1 },
+          "mime_type": { "type": ["string", "null"] },
+          "local_ref": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

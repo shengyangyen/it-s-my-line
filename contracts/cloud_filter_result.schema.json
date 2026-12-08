@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://its-my-line.local/schemas/cloud-filter-result-1.0.json",
+  "title": "CloudFilterResult",
+  "description": "雲端過濾的唯一輸出。雲端不保存這份文件，由地端接收後儲存與索引。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "processed_at",
+    "source",
+    "classification",
+    "content",
+    "index_document",
+    "calendar_events"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "processed_at": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channel",
+        "message_id",
+        "received_at",
+        "sender_id",
+        "sender_name",
+        "chat_id",
+        "chat_type"
+      ],
+      "properties": {
+        "channel": { "type": "string", "const": "line" },
+        "message_id": { "type": "string", "minLength": 1 },
+        "received_at": { "type": "string", "format": "date-time" },
+        "sender_id": { "type": "string", "minLength": 1 },
+        "sender_name": { "type": ["string", "null"] },
+        "chat_id": { "type": "string", "minLength": 1 },
+        "chat_type": { "enum": ["user", "group", "room"] }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "index", "reasons"],
+      "properties": {
+        "label": { "enum": ["ad", "important", "other"] },
+        "index": { "type": "boolean" },
+        "reasons": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "attachments"],
+      "properties": {
+        "text": { "type": "string" },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "filename", "mime_type", "local_ref"],
+            "properties": {
+              "kind": { "enum": ["file", "image", "video", "audio"] },
+              "filename": { "type": "string", "minLength": 1 },
+              "mime_type": { "type": ["string", "null"] },
+              "local_ref": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "index_document": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["should_index", "title", "body", "tags"],
+      "properties": {
+        "should_index": { "type": "boolean" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "calendar_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "title",
+          "start",
+          "end",
+          "all_day",
+          "timezone",
+          "description",
+          "source_message_id"
+        ],
+        "properties": {
+          "event_id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "start": { "type": "string", "format": "date-time" },
+          "end": { "type": ["string", "null"], "format": "date-time" },
+          "all_day": { "type": "boolean" },
+          "timezone": { "type": "string", "const": "Asia/Taipei" },
+          "description": { "type": ["string", "null"] },
+          "source_message_id": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
