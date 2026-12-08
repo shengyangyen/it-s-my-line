@@ -1,0 +1,37 @@
+{
+  "messages": [
+    {
+      "name": "ad",
+      "input": {
+        "message_id": "demo-ad",
+        "received_at": "2026-12-08T09:00:00+08:00",
+        "sender_id": "U-shop",
+        "sender_name": "促銷通知",
+        "chat_id": "C-shop",
+        "chat_type": "user",
+        "text": "限時優惠！今天下午 3 點前全館下殺，立即選購。",
+        "attachments": []
+      }
+    },
+    {
+      "name": "work",
+      "input": {
+        "message_id": "demo-work",
+        "received_at": "2026-12-08T09:00:00+08:00",
+        "sender_id": "U-pm",
+        "sender_name": "專案窗口",
+        "chat_id": "C-work",
+        "chat_type": "user",
+        "text": "請確認專案報價與規格，明天下午 3 點開會。",
+        "attachments": [
+          {
+            "kind": "file",
+            "filename": "報價單.pdf",
+            "mime_type": "application/pdf",
+            "local_ref": "local://files/報價單.pdf"
+          }
+        ]
+      }
+    }
+  ]
+}
